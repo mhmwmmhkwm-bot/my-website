@@ -1,11 +1,68 @@
-Welcome to Termux
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سجل مختبر Termux - الأمن السيبراني</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    h1 {
+      margin-top: 0;
+      color: #38bdf8;
+      font-size: 1.5rem;
+    }
+    p {
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+    pre {
+      direction: ltr;
+      text-align: left;
+      background: #020617;
+      color: #e2e8f0;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid #1e293b;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>مختبر الأمن السيبراني على Termux</h1>
+    <p>توثيق للتجارب العملية المحلية داخل مجلد <code>~/lab_test</code> حول التحقق من سلامة الملفات (<code>sha256sum</code>) والبحث في السجلات (<code>grep</code>).</p>
+    <pre>Welcome to Termux
 
 Docs:       https://doc.termux.com
 Community:  https://community.termux.com
 
 Working with packages:
- - Search:  pkg search <query>
- - Install: pkg install <package>
+ - Search:  pkg search &lt;query&gt;
+ - Install: pkg install &lt;package&gt;
  - Upgrade: pkg upgrade
 
 Report issues at https://bugs.termux.com
@@ -20,25 +77,25 @@ No command lab_test found, did you mean:
  Command locktest in package samba
 ~ $ mkdir lab_test
 ~ $ cd lab_test
-~/lab_test $ echo "hello security lab" > notes.txt
+~/lab_test $ echo "hello security lab" &gt; notes.txt
 ~/lab_test $
 ~/lab_test $ cat notes.txt
 hello security lab
-~/lab_test $ sha256sum notes.txt > hash.txt
+~/lab_test $ sha256sum notes.txt &gt; hash.txt
 ~/lab_test $ cat hash.txt
 1f74c5870ab35133645b05493b5bc7a334ac78cdc04a6f1b87f084a329bc694e  notes.txt
-~/lab_test $ echo "second line added" >> notes.txt
+~/lab_test $ echo "second line added" &gt;&gt; notes.txt
 ~/lab_test $ sha256sum -c hash.txt
 notes.txt: FAILED
 sha256sum: WARNING: 1 computed checksum did NOT match
-~/lab_test $ cat << 'EOF' > auth.log
-> 10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
-> 10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
-> 10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
-> 10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
-> 10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
-> 10:08:02 LOGIN FAILED user=root ip=10.0.0.55
-> EOF
+~/lab_test $ cat &lt;&lt; 'EOF' &gt; auth.log
+&gt; 10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
+&gt; 10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
+&gt; 10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
+&gt; 10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
+&gt; 10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
+&gt; 10:08:02 LOGIN FAILED user=root ip=10.0.0.55
+&gt; EOF
 ~/lab_test $ grep "FAILED" auth.log
 10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
 10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
@@ -60,4 +117,7 @@ sha256sum: WARNING: 1 computed checksum did NOT match
 ~/lab_test $ grep -v "FAILED" auth.log
 10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
 10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
-~/lab_test $
+~/lab_test $</pre>
+  </div>
+</body>
+</html>

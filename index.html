@@ -1,158 +1,63 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>انحب اينور محمود عبدالسيد</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+Welcome to Termux
 
-    body {
-      font-family: sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
+Docs:       https://doc.termux.com
+Community:  https://community.termux.com
 
-    .container {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      align-items: center;
-    }
+Working with packages:
+ - Search:  pkg search <query>
+ - Install: pkg install <package>
+ - Upgrade: pkg upgrade
 
-    .card {
-      width: 100%;
-      background: #1e293b;
-      padding: 24px;
-      border-radius: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 10px 20px;
-      background: #38bdf8;
-      color: #0f172a;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .video-box {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="card">
-      <h1>مرحباً بك</h1>
-      <p>انحب اينور محمو عبدالسيد GitHub Pages</p>
-      <a href="#" class="btn">زيارة الرابط</a>
-    </div>
-
-    <div class="video-box">
-      <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-    </div>
-  </div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>موقعي الإلكتروني</title>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      margin: 0;
-      padding: 20px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
-      text-align: center;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: #1e293b;
-      padding: 2rem;
-      border-radius: 12px;
-    }
-
-    .btn {
-      display: inline-block;
-      margin-top: 16px;
-      padding: 10px 20px;
-      background: #38bdf8;
-      color: #0f172a;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .tiktok-box {
-      width: 100%;
-      max-width: 340px;
-      height: 600px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #000;
-    }
-
-    .tiktok-box iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>مرحباً بك</h1>
-    <p>تم النشر مجاناً عبر GitHub Pages</p>
-    <a href="#" class="btn">زيارة الرابط</a>
-  </div>
-
-  <div class="tiktok-box">
-    <iframe
-      src="https://www.tiktok.com/player/v1/7706194788093070599"
-      allow="fullscreen"
-      allowfullscreen>
-    </iframe>
-  </div>
-</body>
-</html>
-
+Report issues at https://bugs.termux.com
+~ $ lab_test
+No command lab_test found, did you mean:
+ Command aatest in package aalib
+ Command datetest in package dateutils
+ Command linktest in package mesa-demos from the x11-repo repository
+ Command nandtest in package mtd-utils
+ Command bltest in package nss-utils
+ Command slaptest in package openldap
+ Command locktest in package samba
+~ $ mkdir lab_test
+~ $ cd lab_test
+~/lab_test $ echo "hello security lab" > notes.txt
+~/lab_test $
+~/lab_test $ cat notes.txt
+hello security lab
+~/lab_test $ sha256sum notes.txt > hash.txt
+~/lab_test $ cat hash.txt
+1f74c5870ab35133645b05493b5bc7a334ac78cdc04a6f1b87f084a329bc694e  notes.txt
+~/lab_test $ echo "second line added" >> notes.txt
+~/lab_test $ sha256sum -c hash.txt
+notes.txt: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+~/lab_test $ cat << 'EOF' > auth.log
+> 10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
+> 10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
+> 10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
+> 10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
+> 10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
+> 10:08:02 LOGIN FAILED user=root ip=10.0.0.55
+> EOF
+~/lab_test $ grep "FAILED" auth.log
+10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
+10:08:02 LOGIN FAILED user=root ip=10.0.0.55
+~/lab_test $ grep "10.0.0.55" auth.log
+10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
+10:08:02 LOGIN FAILED user=root ip=10.0.0.55
+~/lab_test $ grep -i "failed" auth.log
+10:02:45 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:48 LOGIN FAILED user=admin ip=10.0.0.55
+10:02:51 LOGIN FAILED user=admin ip=10.0.0.55
+10:08:02 LOGIN FAILED user=root ip=10.0.0.55
+~/lab_test $ grep "SUCCESS" auth.log
+10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
+10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
+~/lab_test $ grep -v "FAILED" auth.log
+10:01:12 LOGIN SUCCESS user=ali ip=192.168.1.10
+10:05:10 LOGIN SUCCESS user=sara ip=192.168.1.22
+~/lab_test $
